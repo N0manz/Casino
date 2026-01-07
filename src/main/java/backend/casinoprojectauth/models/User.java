@@ -1,6 +1,7 @@
 package backend.casinoprojectauth.models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.UuidGenerator;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -9,13 +10,16 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
-@Table(name="users")
+@Table(name="app_users")
 public class User implements UserDetails {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @GeneratedValue
+    @UuidGenerator
+    @Column(nullable = false, updatable = false)
+    private UUID id;
 
     @Column(name="username",
             nullable = false
@@ -31,15 +35,15 @@ public class User implements UserDetails {
     private String passwordHash;
 
     @Column(name="role")
-    private String role = "USER";
+    private String role;
 
-    @Column(name="created_at")
+    @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
     public User() {
     }
 
-    public User(int id, String username, String email, String passwordHash, String role, LocalDateTime createdAt) {
+    public User(UUID id, String username, String email, String passwordHash, String role, LocalDateTime createdAt) {
         this.id = id;
         this.username = username;
         this.email = email;
@@ -48,11 +52,11 @@ public class User implements UserDetails {
         this.createdAt = createdAt;
     }
 
-    public int getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 

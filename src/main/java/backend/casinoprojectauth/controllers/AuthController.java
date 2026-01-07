@@ -23,7 +23,6 @@ public class AuthController {
 
     @PostMapping("/register")
     public AuthResponse register(@RequestBody RegisterRequest registerRequest) {
-
         return authService.register(registerRequest);
     }
 
